@@ -1,0 +1,24 @@
+{
+  "name": "growed-kdu-backend",
+  "version": "1.0.0",
+  "description": "Backend API for GrowED KDU University Management System - Authentication, user management, and database operations",
+  "type": "module",
+  "author": "KDU Development Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "migrate": "node migrations/run-migrations.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.15.1",
+    "nodemailer": "^6.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
