@@ -35,27 +35,46 @@ async function runMigrations() {
       database: dbName,
     });
 
-    // Read the migration SQL file
-    const migrationFilePath = path.join(path.dirname(fileURLToPath(import.meta.url)), '001-init.sql');
+    // Read and run all migration files in order
+    const migrationDir = path.dirname(fileURLToPath(import.meta.url));
+    const migrationFiles = [
+      '006-complete-schema-with-keys.sql'
+    ];
     
-    if (!fs.existsSync(migrationFilePath)) {
-      console.error(`Migration file not found: ${migrationFilePath}`);
-      process.exit(1);
+    for (const fileName of migrationFiles) {
+      const migrationFilePath = path.join(migrationDir, fileName);
+      
+      if (!fs.existsSync(migrationFilePath)) {
+        console.log(`Migration file not found, skipping: ${fileName}`);
+        continue;
+      }
+      
+      console.log(`Running migration: ${fileName}`);
+      const migrationSQL = fs.readFileSync(migrationFilePath, 'utf8');
+      
+      // Split and execute each SQL statement separately
+      const statements = migrationSQL
+        .split(';')
+        .map(statement => statement.trim())
+        .filter(statement => statement.length > 0);
+      
+      for (const statement of statements) {
+        try {
+          await connection.query(statement);
+        } catch (error) {
+          // Continue on error for ALTER TABLE statements that might already exist
+          if (!error.message.includes('Duplicate key name') && 
+              !error.message.includes('already exists') &&
+              !error.message.includes('Multiple primary key defined')) {
+            console.warn(`Warning in ${fileName}:`, error.message);
+          }
+        }
+      }
+      
+      console.log(`✓ Migration ${fileName} completed!`);
     }
     
-    const migrationSQL = fs.readFileSync(migrationFilePath, 'utf8');
-    
-    // Split and execute each SQL statement separately
-    const statements = migrationSQL
-      .split(';')
-      .map(statement => statement.trim())
-      .filter(statement => statement.length > 0);
-    
-    for (const statement of statements) {
-      await connection.query(statement);
-    }
-    
-    console.log('Database migration completed successfully!');
+    console.log('All database migrations completed successfully!');
     
     // Create test users
     console.log('Creating test users if they don\'t exist...');

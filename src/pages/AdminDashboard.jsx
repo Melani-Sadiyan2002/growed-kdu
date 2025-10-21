@@ -2,6 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export default function AdminDashboard() {
+  console.log('🏛️  ADMIN DASHBOARD RENDERED');
+  console.log('💾 Current Role in localStorage:', localStorage.getItem('userRole'));
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}

@@ -45,8 +45,12 @@ export default function Login() {
       const role = data.user?.role || 'STUDENT'
       localStorage.setItem('userRole', role)
       
-      // Log successful login
-      console.log(`Login successful for ${form.email} with role ${role}`);
+      // Log successful login with detailed info
+      console.log('🔐 LOGIN SUCCESS DETAILS:');
+      console.log(`   📧 Email: ${form.email}`);
+      console.log(`   👤 Role: ${role}`);
+      console.log(`   🔗 Backend Response:`, data);
+      console.log('🔐 ==============================');
       
       // Save login credentials for easier future access (optional, for user convenience)
       if (data.user) {
@@ -57,19 +61,27 @@ export default function Login() {
         }));
       }
       
+      // Clear localStorage debug
+      console.log('💾 STORED ROLE:', localStorage.getItem('userRole'));
+      
       // Redirect based on role to appropriate dashboard
+      console.log(`🚀 REDIRECTING TO: ${role} DASHBOARD`);
       switch (role) {
         case 'ADMIN':
+          console.log('➡️  Going to /admin/dashboard');
           nav('/admin/dashboard');
           break;
         case 'COUNSELLOR':
+          console.log('➡️  Going to /counsellor/dashboard');
           nav('/counsellor/dashboard');
           break;
         case 'LECTURER':
+          console.log('➡️  Going to /lecturer/dashboard');
           nav('/lecturer/dashboard');
           break;
         default:
           // Fallback to admin dashboard if role is not recognized
+          console.log('➡️  Fallback: Going to /admin/dashboard');
           nav('/admin/dashboard');
           break;
       }
@@ -100,20 +112,31 @@ export default function Login() {
         localStorage.setItem('accessToken', 'dev-token');
         localStorage.setItem('userEmail', form.email.toLowerCase());
         
+        // Log fallback login details
+        console.log('⚠️  FALLBACK LOGIN (Server Unavailable):');
+        console.log(`   📧 Email: ${form.email}`);
+        console.log(`   👤 Role: ${testRole}`);
+        console.log('⚠️  ================================');
+        
         // Redirect without showing error message
         setTimeout(() => {
+          console.log(`🚀 FALLBACK REDIRECTING TO: ${testRole} DASHBOARD`);
           // Redirect based on role
           switch (testRole) {
             case 'ADMIN':
+              console.log('➡️  Fallback: Going to /admin/dashboard');
               nav('/admin/dashboard');
               break;
             case 'COUNSELLOR':
+              console.log('➡️  Fallback: Going to /counsellor/dashboard');
               nav('/counsellor/dashboard');
               break;
             case 'LECTURER':
+              console.log('➡️  Fallback: Going to /lecturer/dashboard');
               nav('/lecturer/dashboard');
               break;
             default:
+              console.log('➡️  Default Fallback: Going to /admin/dashboard');
               nav('/admin/dashboard'); // Fallback to admin
               break;
           }

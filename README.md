@@ -1,12 +1,54 @@
-# GrowED KDU - React App with MySQL Backend
+# 🎓 GrowED KDU - Student Counselling & Academic Management System
 
-A full-stack application for Kotelawala Defence University featuring user authentication, role-based access, and email verification.
+A comprehensive web application for **KDU (Kotelawala Defence University)** that provides student counselling services, academic tracking, and administrative management with a modern React frontend and Node.js backend.
 
-## Quick Start Guide
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node.js](https://img.shields.io/badge/node.js-v18+-green.svg)
+![React](https://img.shields.io/badge/react-v18+-blue.svg)
+![MySQL](https://img.shields.io/badge/mysql-v8+-orange.svg)
 
-### Prerequisites
-- Node.js (v14+)
-- MySQL (See [MySQL Setup Instructions](./MYSQL-SETUP.md))
+## ✨ Features
+
+### 🔐 **Authentication System**
+- **Multi-role login**: Students, Counsellors, Lecturers, Admins
+- **Secure password hashing** with bcrypt
+- **Real-time email validation** with duplicate prevention
+- **SHA-256 email hashing** for security
+
+### 👥 **User Management**
+- **Role-based access control** (RBAC)
+- **Student profiles** with academic information
+- **Counsellor specialization** tracking
+- **Lecturer department** management
+- **Admin dashboard** with system overview
+
+### 📅 **Appointment System**
+- **Counselling appointment** booking
+- **Real-time status tracking** (Pending, Confirmed, Completed)
+- **Counsellor availability** management
+- **Appointment history** and notes
+- **Priority-based scheduling**
+
+### 📊 **Academic Tracking**
+- **Student marks** and GPA calculation
+- **Attendance monitoring** by subject
+- **Subject management** with lecturer assignment
+- **Academic progress** reports
+
+### 🗄️ **Database Features**
+- **15 tables** with proper primary keys
+- **13 foreign key relationships** for data integrity
+- **Optimized indexing** for performance
+- **MySQL Workbench** compatible schema
+- **Migration system** for database updates
+
+## 🚀 **Quick Start**
+
+### **Prerequisites**
+- **Node.js** v18+ 
+- **MySQL** v8.0+
+- **Git** v2.40+
+- **npm** v9+
 
 ### Frontend Setup
 1. Install dependencies:
